@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Preguntas para tu app de albaranes</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef4f2,#0b1f1b);--card:light-dark(#fff,#12302a);--ink:light-dark(#0b2621,#e6f2ee);--mut:light-dark(#4d6660,#9bb8b0);--pri:light-dark(#0e6b5a,#3fc7a8);--on:light-dark(#fff,#062019);--line:light-dark(#cfdcd8,#24453d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.1;margin:0}
+main{max-width:720px;margin:0 auto;padding:0 16px 120px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--pri);color:var(--on);padding:36px 16px 30px}
+header div{max-width:720px;margin:0 auto}
+header h1{font-size:clamp(30px,7vw,44px)}
+header p{margin:10px 0 0;font-size:17px;opacity:.92}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 16px;border-bottom:1px solid var(--line)}
+.bar div{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center;font-size:14px;color:var(--mut)}
+.track{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--pri);transition:width .3s}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 16px;margin-top:18px}
+section h2{font-size:24px;margin-bottom:4px}
+section>p{margin:0 0 8px;color:var(--mut);font-size:15px}
+.q{margin-top:18px}
+.q>span{display:block;font-weight:600;margin-bottom:6px}
+.q small{display:block;color:var(--mut);font-size:14px;margin:-4px 0 6px}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,label.op:focus-within{outline:3px solid var(--pri);outline-offset:2px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+label.op{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:22px;background:var(--bg);cursor:pointer;font-size:16px}
+label.op input{width:20px;height:20px;accent-color:var(--pri);margin:0}
+label.op:has(input:checked){border-color:var(--pri);background:color-mix(in srgb,var(--pri) 14%,var(--bg))}
+.fin{margin-top:24px;text-align:center}
+button,.btn{display:inline-flex;justify-content:center;align-items:center;min-height:52px;width:100%;font:600 18px Inter,sans-serif;border:0;border-radius:12px;background:var(--pri);color:var(--on);cursor:pointer;text-decoration:none;margin-top:10px;padding:0 16px}
+.sec{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+#res{display:none;margin-top:18px}
+#res pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.5 Inter,sans-serif;max-height:320px;overflow:auto;text-align:left}
+.nota{font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Vamos a hacerte la app a tu medida</h1>
+<p>Contesta lo que sepas, con calma. Si una pregunta no va contigo, déjala en blanco. Al final pulsas un botón y las respuestas le llegan a Rubén.</p>
+</div></header>
+<div class="bar"><div><div class="track"><div class="fill" id="fill"></div></div><span id="cnt">0 respondidas</span></div></div>
+<main>
+<form id="f" autocomplete="on"></form>
+<div class="fin">
+<button type="button" id="ver">He terminado: preparar respuestas</button>
+<p class="nota">Lo que escribes se queda guardado en este móvil mientras no lo envíes.</p>
+<div id="res">
+<pre id="txt"></pre>
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp a Rubén</a>
+<a class="btn sec" id="ml" href="#">Enviar por correo</a>
+<button type="button" class="sec" id="cp">Copiar respuestas</button>
+<p class="nota" id="msg">Si los botones no abren nada, pulsa «Copiar respuestas» y pégalas en un WhatsApp al 679 81 55 70 o en un correo a tcrexpress24@gmail.com.</p>
+</div>
+</div>
+</main>
+<script>
+{
+const S=[
+{t:'Tu empresa',p:'Los datos que salen en los albaranes y en el DeCA.',q:[
+['nom','Nombre de la empresa (como sale en tus papeles)','text'],
+['tit','Nombre y apellidos del titular','text'],
+['nif','NIF o CIF','text'],
+['aut','Número de autorización de transporte (tarjeta MDLE u otra)','text','Si no tienes, déjalo en blanco'],
+['dir','Dirección (calle y número)','text'],
+['pob','Código postal y población','text'],
+['tel','Teléfono','tel'],
+['mail','Correo electrónico','email'],
+['mas','¿Facturas para más de una empresa o autónomo?','r',['No, solo una','Sí, para dos o más']],
+['masd','Si es que sí: nombre y NIF de las otras','area']]},
+{t:'Tu vehículo',p:'',q:[
+['mat','Matrícula o matrículas','text'],
+['veh','¿Qué vehículo llevas?','c',['Furgoneta','Camión pequeño','Camión grande','Otro']],
+['cond','¿Conduces tú solo o tienes más conductores?','r',['Solo yo','Hay más conductores']]]},
+{t:'Tu trabajo',p:'Para que la app ya te salga con tus zonas y tus servicios.',q:[
+['zon','¿Por qué zonas trabajas?','area','Comarcas, ciudades o rutas habituales'],
+['pobs','Poblaciones donde más cargas o descargas','area'],
+['serv','¿Qué servicios haces?','c',['Paquetería','Palets','Mudanzas','Rutas fijas','Urgentes','Otro']],
+['merc','¿Qué mercancía llevas normalmente?','text','Sale en el DeCA'],
+['prec','¿Cómo cobras los portes?','c',['Precio fijo por servicio','Por zona o población','Por peso','Por kilómetros','Por bultos o palets','Cada cliente distinto']],
+['carb','¿Cobras suplemento de carburante?','r',['Sí','No']],
+['dia','¿Cuántos albaranes haces más o menos al día?','r',['Menos de 5','5 a 15','Más de 15']]]},
+{t:'Tus clientes',p:'',q:[
+['ncli','¿Cuántos clientes habituales tienes?','r',['Menos de 10','10 a 30','Más de 30']],
+['lcli','¿Tienes la lista de clientes en algún sitio?','c',['En un Excel','En el programa de facturas','En papel','En la cabeza']],
+['resg','¿Quieres que la app envíe el resguardo por correo al cliente?','r',['Sí, siempre','Solo a algunos','No']],
+['firm','¿El cliente te firma el albarán al entregar?','r',['Sí','No','A veces']]]},
+{t:'Facturas y cobros',p:'No hace falta que pongas cuentas bancarias: eso lo pondrás tú dentro de la app.',q:[
+['prog','¿Con qué haces las facturas?','c',['FacturaDirecta','a3','Otro programa','Excel o Word','Las hace el gestor']],
+['progo','Si es otro programa, ¿cuál?','text'],
+['num','¿Cómo numeras las facturas? Pon el último número','text','Por ejemplo: 2026/145'],
+['iva','¿Qué impuestos llevan tus facturas?','c',['IVA 21 %','Retención IRPF 1 %','Otro']],
+['cob','¿Cómo te pagan los clientes?','c',['Transferencia','Recibo domiciliado (remesa)','Efectivo','Otro']],
+['cuan','¿Cada cuánto facturas?','r',['Al momento','Cada semana','Una vez al mes']]]},
+{t:'El DeCA',p:'El documento de control del transporte.',q:[
+['deca','¿Cómo lo haces ahora?','r',['En papel','Con otra app','No lo hago','No sé qué es']]]},
+{t:'Cómo usarás la app',p:'',q:[
+['mov','¿Qué móvil tienes?','r',['iPhone','Android']],
+['man','¿Cómo te manejas con el móvil?','r',['Bien','Regular','Poco']],
+['mol','¿Qué es lo que más te molesta del papeleo ahora?','area'],
+['quer','¿Hay algo que te gustaría que hiciera la app sí o sí?','area'],
+['sob','¿Algo que no necesitas para nada?','area']]}];
+const f=document.getElementById('f');const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+f.innerHTML=S.map((s,i)=>`<section><h2>${i+1}. ${s.t}</h2>${s.p?`<p>${s.p}</p>`:''}${s.q.map(([id,l,k,x])=>{
+ const h=typeof x==='string'?`<small>${x}</small>`:'';
+ if(k==='r'||k==='c')return`<div class="q" role="group" aria-label="${esc(l)}"><span>${l}</span>${k==='c'?'<small>Puedes marcar varias</small>':''}<div class="ops">${x.map(o=>`<label class="op"><input type="${k==='r'?'radio':'checkbox'}" name="${id}" value="${esc(o)}">${o}</label>`).join('')}</div></div>`;
+ if(k==='area')return`<label class="q"><span>${l}</span>${h}<textarea name="${id}"></textarea></label>`;
+ return`<label class="q"><span>${l}</span>${h}<input type="${k}" name="${id}"></label>`}).join('')}</section>`).join('');
+const K='albaranes-preguntas-v1';const all=S.flatMap(s=>s.q);
+function val(id){const els=[...f.elements].filter(e=>e.name===id);if(!els.length)return'';const e=els[0];if(e.type==='radio'||e.type==='checkbox')return els.filter(x=>x.checked).map(x=>x.value).join(', ');return e.value.trim()}
+function save(){const d={};all.forEach(([id])=>d[id]=val(id));try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}prog()}
+function prog(){const n=all.filter(([id])=>val(id)).length;document.getElementById('cnt').textContent=n+' de '+all.length;document.getElementById('fill').style.width=(n/all.length*100)+'%'}
+try{const d=JSON.parse(localStorage.getItem(K)||'{}');for(const e of f.elements){const v=d[e.name];if(v==null)continue;if(e.type==='radio'||e.type==='checkbox')e.checked=v.split(', ').includes(e.value);else e.value=v}}catch(e){}
+f.addEventListener('input',save);f.addEventListener('change',save);f.addEventListener('submit',e=>e.preventDefault());prog();
+function texto(){return'RESPUESTAS PARA LA APP DE ALBARANES\n'+S.map((s,i)=>'\n'+(i+1)+'. '+s.t.toUpperCase()+'\n'+s.q.map(([id,l])=>'- '+l+': '+(val(id)||'(sin responder)')).join('\n')).join('\n')}
+document.getElementById('ver').addEventListener('click',()=>{const t=texto();document.getElementById('txt').textContent=t;
+ document.getElementById('wa').href='https://wa.me/34679815570?text='+encodeURIComponent(t);
+ document.getElementById('ml').href='mailto:tcrexpress24@gmail.com?subject='+encodeURIComponent('Respuestas para la app de albaranes')+'&body='+encodeURIComponent(t);
+ const r=document.getElementById('res');r.style.display='block';r.scrollIntoView({behavior:'smooth'})});
+document.getElementById('cp').addEventListener('click',async()=>{const m=document.getElementById('msg');try{await navigator.clipboard.writeText(texto());m.textContent='Copiado. Ahora pégalo en un WhatsApp a Rubén (679 81 55 70) o en un correo a tcrexpress24@gmail.com.'}catch(e){m.textContent='No se ha podido copiar. Mantén el dedo sobre el texto de arriba para seleccionarlo y copiarlo.'}});
+}
+</script>
+</body>
+</html>
